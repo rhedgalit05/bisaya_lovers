@@ -1,0 +1,110 @@
+import { createI18n } from "vue-i18n"
+
+const messages = {
+  en: {
+    welcome: "Welcome to EduConnect",
+    settings: "Settings",
+    logout: "Log Out",
+    profile: "Profile",
+    accountSettings: "Account Settings",
+    fullName: "Full Name",
+    email: "Email",
+    password: "Password",
+    notifications: "Enable notifications",
+    language: "Language",
+    fontSize: "Font Size",
+    theme: "Theme",
+    privacy: "Privacy",
+    twoFactorAuth: "Enable Two-Factor Authentication",
+    timezone: "Time Zone",
+    saveChanges: "Save Changes",
+  },
+  es: {
+    welcome: "Bienvenido a EduConnect",
+    settings: "Configuración",
+    logout: "Cerrar sesión",
+    profile: "Perfil",
+    accountSettings: "Configuración de la cuenta",
+    fullName: "Nombre completo",
+    email: "Correo electrónico",
+    password: "Contraseña",
+    notifications: "Habilitar notificaciones",
+    language: "Idioma",
+    fontSize: "Tamaño de fuente",
+    theme: "Tema",
+    privacy: "Privacidad",
+    twoFactorAuth: "Habilitar autenticación de dos factores",
+    timezone: "Zona horaria",
+    saveChanges: "Guardar cambios",
+  },
+  fr: {
+    welcome: "Bienvenue sur EduConnect",
+    settings: "Paramètres",
+    logout: "Se déconnecter",
+    profile: "Profil",
+    accountSettings: "Paramètres du compte",
+    fullName: "Nom complet",
+    email: "E-mail",
+    password: "Mot de passe",
+    notifications: "Activer les notifications",
+    language: "Langue",
+    fontSize: "Taille de police",
+    theme: "Thème",
+    privacy: "Confidentialité",
+    twoFactorAuth: "Activer l'authentification à deux facteurs",
+    timezone: "Fuseau horaire",
+    saveChanges: "Enregistrer les modifications",
+  },
+  de: {
+    welcome: "Willkommen bei EduConnect",
+    settings: "Einstellungen",
+    logout: "Abmelden",
+    profile: "Profil",
+    accountSettings: "Kontoeinstellungen",
+    fullName: "Vollständiger Name",
+    email: "E-Mail",
+    password: "Passwort",
+    notifications: "Benachrichtigungen aktivieren",
+    language: "Sprache",
+    fontSize: "Schriftgröße",
+    theme: "Thema",
+    privacy: "Privatsphäre",
+    twoFactorAuth: "Zwei-Faktor-Authentifizierung aktivieren",
+    timezone: "Zeitzone",
+    saveChanges: "Änderungen speichern",
+  },
+  jp: {
+    welcome: "エデュコネクトへようこそ",
+    settings: "設定",
+    logout: "ログアウト",
+    profile: "プロフィール",
+    accountSettings: "アカウント設定",
+    fullName: "氏名",
+    email: "メール",
+    password: "パスワード",
+    notifications: "通知を有効にする",
+    language: "言語",
+    fontSize: "フォントサイズ",
+    theme: "テーマ",
+    privacy: "プライバシー",
+    twoFactorAuth: "二要素認証を有効にする",
+    timezone: "タイムゾーン",
+    saveChanges: "変更を保存",
+  },
+}
+
+// ✅ Load saved language or fallback
+const savedLang = localStorage.getItem("app:lang") || "en"
+
+export const i18n = createI18n({
+  legacy: false,
+  locale: savedLang,
+  fallbackLocale: "en",
+  messages,
+})
+
+// ✅ Helper to switch language
+export function setLanguage(lang) {
+  i18n.global.locale.value = lang
+  localStorage.setItem("app:lang", lang)
+}
